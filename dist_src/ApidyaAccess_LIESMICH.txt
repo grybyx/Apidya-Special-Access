@@ -1,0 +1,136 @@
+ApidyaAccess 0.2.1 – Zugänglichkeits-Mod für Apidya' Special
+=============================================================
+
+Neu in Version 0.2.1
+- Extraleiste wird jetzt über die Spielanzeige gefunden; die Auswahl wird angesagt.
+- Unzerstörbare Hindernisse gelten nicht mehr als Boss oder Ziel. Die falsche Ansage „Boss“ mitten im Level ist weg.
+- Boss-Ansage nur noch einmal je Boss, auch wenn er aus mehreren Teilen besteht. F5 sagt die Energie des Bosses.
+- Peilung genauer: Gemessen wird von der Mitte der Biene zur Mitte des Gegners. Das Ziel springt nicht mehr zwischen zwei Gegnern hin und her.
+- Ton am Rand jetzt an allen vier Rändern (links und rechts im Stereobild). F5 sagt auch links oder rechts.
+- Rückfragen mit Fragezeichen werden ohne zusätzlichen Punkt vorgelesen.
+- Lizenz jetzt GPL-3.0 (wie das GitHub-Repository).
+
+Neu in Version 0.2.0
+- Hilfen im Level (Mod-Menü, Orientierung im Level, alles abschaltbar):
+  - Gegner-Peilung: Ein Ton kommt vom nächsten Gegner vor dir. Rechts heißt vor dir, links hinter dir. Höher heißt über dir, tiefer unter dir. Je schneller, desto näher.
+  - Schusslinie: Steht der Gegner auf deiner Höhe, wird der Ton hell und hart. Jetzt schießen.
+  - Boss: tiefer Peilton und die Ansage „Boss“.
+  - Kollisionswarnung: Rauschen, wenn ein Gegner oder Geschoss ganz nah ist (hoch = von oben, tief = von unten).
+  - Extra-Leitton zur nächsten Blume, drei steigende Töne beim Einsammeln.
+  - Extraleiste: Sagt das ausgewählte Extra an, wenn eine Blume die Auswahl weiterschiebt.
+  - Ton an den Bildschirmrändern, „Getroffen“ beim Verlust eines Lebens.
+  - F5 oder L3 im Level: Position (oben, Mitte, unten), Zahl der Gegner und Extras, Boss, Extra-Auswahl, Punkte.
+- Erleichterungen (standardmäßig aus): Unverwundbar (Godmode des Spiels), Wandkollision aus, Spielgeschwindigkeit 50 bis 100 Prozent (Versuch).
+- Sprachausgabe wählbar: SAPI-Stimmen, OneCore-Stimmen oder Screenreader (NVDA, JAWS und andere, auch Braille), über die Bibliothek Prism.
+- Spielstände werden einzeln vorgelesen („Spielstand 2 von 3: STAGE 1-1, Normal, Leben 5, Continues 10“). Schwierigkeitswerte auf Deutsch.
+- Beim nächsten Start erscheint das Mod-Menü einmal, weil es neue Einträge hat.
+
+Neu in Version 0.1.2
+- Menüs und Texte wurden nicht gefunden: Das Spiel zeichnet sein ganzes Bild über einen Zwischenspeicher, die Menüs hängen dadurch nicht am sichtbaren Szenenbaum. Der Mod sucht diese versteckten Teile jetzt selbst.
+- Diagnose liest Spielobjekte jetzt stückweise (die Bestandsaufnahme im Level war leer).
+
+Neu in Version 0.1.1
+- Fehler behoben: Das Spielfenster wurde nicht erkannt, deshalb blieb der Mod im Spiel stumm (keine Menüs, keine Texte, F-Tasten ohne Wirkung).
+- Das Einrichtungsfenster schließt sich jetzt, sobald das Spiel startet.
+
+Neu in Version 0.1.0 (erste Testversion)
+- Gesprochene Menüs des Spiels: Titelmenü, Einstellungen, Spielablauf, Steuerung, Pause, Spielstände und Rückfragen, mit Wert, Position und Klick beim Blättern.
+- Bildschirmtexte werden vorgelesen (zum Beispiel Weiterspielen, Spielende, Bestenliste, Story-Texte).
+- Ansage beim Levelstart mit Szene, Welt und Level, dazu ein Startton.
+- Mod-Menü mit allen Schaltern, beim ersten Start vor dem Spiel.
+- Diagnose für die nächste Stufe: Der Mod sucht im Spiel nach Spieler, Gegnern, Extras und der Extraleiste und schreibt das ins Protokoll.
+
+
+Installation
+------------
+1. Den Spielordner öffnen: In Steam Rechtsklick auf Apidya' Special, Verwalten, Lokale Dateien durchsuchen. Dort liegt apidya.exe.
+2. Den Inhalt dieser ZIP-Datei in diesen Ordner entpacken. Danach liegen dort:
+   - dinput8.dll (neben apidya.exe)
+   - der Ordner ApidyaAccess mit ApidyaAccessSpeech.exe
+   - diese Anleitung und ApidyaAccess_Daten_sammeln.bat
+3. Das Spiel normal über Steam starten.
+
+Beim ersten Start erscheint vor dem Spiel ein kleines Einrichtungsfenster mit dem gesprochenen Mod-Menü. Erst "Speichern" (oder F11 oder Start) startet das Spiel.
+
+Deinstallation: dinput8.dll und den Ordner ApidyaAccess aus dem Spielordner löschen.
+
+
+Tasten im Spiel
+---------------
+Strg (allein)     Sprache stoppen (Achtung: Strg ist im Spiel auch Einzelschuss; im Mod-Menü abschaltbar)
+F10               Sprache stoppen
+F9                Letzte Ansage wiederholen
+F2                Bildschirm vorlesen (alle Texte)
+F3                Aktuelle Menüauswahl wiederholen
+F4                Tastenhilfe
+F5                Status: im Level Position, Gegner, Extras, Boss, Extra-Auswahl und Punkte
+F7 / Umschalt+F7  Sprechtempo schneller / langsamer
+F11               Mod-Menü öffnen (das Spiel steht still, solange es offen ist)
+F12               Markierung ins Protokoll schreiben (wenn etwas auffällt)
+Strg+F12          Markierung mit vollständigem Abbild des Bildschirms (für die Entwicklung)
+
+Controller (im Mod-Menü änderbar)
+Ansicht lange halten   Mod-Menü öffnen (ein kurzer Druck geht weiter an das Spiel)
+L3 (linker Stick drücken)   Anzeige des Spiels vorlesen
+R3 (rechter Stick drücken)  Letzte Ansage wiederholen
+LB+RB zusammen         Sprache stoppen (standardmäßig aus)
+PlayStation-Namen: Ansicht = Share/Create, LB/RB = L1/R1, L3/R3 = Sticks drücken.
+
+
+Mod-Menü
+--------
+Tastatur: Pfeil hoch/runter wählt, Pfeil links/rechts ändert, Eingabe oder Leertaste schaltet um oder öffnet, F1 erklärt den Eintrag, Rücktaste geht zurück, F11 speichert und schließt.
+Controller: Steuerkreuz oder linker Stick wählt und ändert, A schaltet um, Y erklärt, B geht zurück, Start speichert und schließt.
+
+Untermenüs: Sprache und Stimme (mit Sprachausgabe SAPI, OneCore oder Screenreader), Vorlesen, Orientierung im Level, Erleichterungen, Töne und Lautstärke (mit „Alle Töne vorspielen“), Controller, Erweitert. Danach Donation, Accessibility Mods by Grybyx, Speichern und Verwerfen.
+
+Die Sprache des Mods folgt automatisch der Sprache des Spiels (Deutsch oder Englisch), samt passender Stimme. Für jede Sprache lässt sich eine eigene SAPI-Stimme wählen.
+
+
+Die Töne im Level
+-----------------
+Alle Töne lassen sich im Mod-Menü unter Töne und Lautstärke mit „Alle Töne vorspielen“ anhören.
+- Gegner-Peilung: weicher Ton, Seite = vorne (rechts) oder hinten (links), höher = Gegner über dir, schneller = näher.
+- Heller harter Ton: Gegner auf deiner Höhe, schießen.
+- Tiefer Ton: Boss.
+- Rauschen: Kollisionsgefahr, ausweichen.
+- Zwei helle Töne: Blume oder Extra; drei steigende Töne: eingesammelt.
+- Zweiklang und Name: neue Auswahl in der Extraleiste.
+- Kurzes Rauschen: Bildschirmrand oben (hoch), unten (tief), links oder rechts (Seite).
+- Langer fallender Ton: getroffen.
+
+Sprachausgabe
+-------------
+Im Mod-Menü unter Sprache und Stimme lässt sich die Sprachausgabe wählen:
+- SAPI-Stimmen (Standard, ApidyaAccessSpeech.exe),
+- OneCore-Stimmen von Windows,
+- Screenreader: Der Mod spricht über NVDA, JAWS oder einen anderen laufenden Screenreader (auch Braille). Stimme und Tempo bestimmt dann der Screenreader.
+OneCore und Screenreader laufen über die Bibliothek Prism (ApidyaAccess\prism.dll, ApidyaAccessSpeech64.exe). Findet Prism keinen Screenreader, spricht eine Stimme über Prism; klappt Prism gar nicht, nimmt der Mod wieder SAPI.
+
+Hinweise zum Spiel
+------------------
+- Empfehlung: Im Spiel unter Spielablauf die Auto-Extra-Auswahl einschalten. Dann wählt das Spiel die Extras selbst, und du musst die Extraleiste nicht im Blick haben.
+- Unter Spielablauf gibt es auch Schwierigkeit (bis Training), Spielgeschwindigkeit, Leben und Checkpunkte.
+- Die Vorgeschichte spricht das Spiel selbst (auf Englisch). Der Mod liest den deutschen Text zusätzlich vor; im Mod-Menü unter Vorlesen abschaltbar.
+- Keine Einstellung des Spiels muss für den Mod geändert werden.
+
+
+Wenn etwas nicht funktioniert
+-----------------------------
+ApidyaAccess_Daten_sammeln.bat im Spielordner doppelklicken. Sie legt eine ZIP-Datei mit Datum und Uhrzeit auf den Desktop (Protokolle, Einstellungen, Log des Spiels). Diese ZIP bitte schicken, am besten mit einem Satz, was wann passiert ist.
+
+Die Dateien des Mods liegen im Ordner ApidyaAccess (Einstellungen ApidyaAccess.ini, Protokoll ApidyaAccess.log, Unterordner Protokolle). Ist der Spielordner schreibgeschützt, liegen sie unter %LOCALAPPDATA%\ApidyaAccess.
+
+
+Links
+-----
+Donation: https://buymeacoffee.com/blindretrogamer/
+Accessibility Mods by Grybyx: https://github.com/grybyx/
+Apidya' Special auf Steam: https://store.steampowered.com/app/3956980/
+
+
+Lizenz
+------
+ApidyaAccess steht unter der GNU General Public License Version 3 (ApidyaAccess\LICENSE.txt). Quellcode: https://github.com/grybyx/apidya-special-access
+Der Sprachserver ist in Go geschrieben. Prism (prism.dll) steht unter der MPL-2.0 (https://github.com/ethindp/prism). Lizenzen in ApidyaAccess\THIRD_PARTY_NOTICES.txt und ApidyaAccess\licenses\.
+Apidya' Special gehört seinen Rechteinhabern. Der Mod verändert keine Spieldateien.
