@@ -131,6 +131,6 @@ Apidya' Special auf Steam: https://store.steampowered.com/app/3956980/
 
 Lizenz
 ------
-ApidyaAccess steht unter der GNU General Public License Version 3 (ApidyaAccess\LICENSE.txt). Quellcode: https://github.com/grybyx/apidya-special-access
+ApidyaAccess steht unter der GNU General Public License Version 3 (ApidyaAccess\LICENSE.txt). Quellcode: https://github.com/grybyx/Apidya-Special-Access
 Der Sprachserver ist in Go geschrieben. Prism (prism.dll) steht unter der MPL-2.0 (https://github.com/ethindp/prism). Lizenzen in ApidyaAccess\THIRD_PARTY_NOTICES.txt und ApidyaAccess\licenses\.
 Apidya' Special gehört seinen Rechteinhabern. Der Mod verändert keine Spieldateien.

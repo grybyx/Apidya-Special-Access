@@ -30,7 +30,7 @@ Apidya' Special is a pixel remake of the 1992 Amiga shoot 'em up Apidya, made by
 ### Installation
 
 1. In Steam: right-click Apidya' Special → Manage → Browse local files.
-2. Download `ApidyaAccess_x.y.z.zip` from [Releases](https://github.com/grybyx/apidya-special-access/releases) and extract it into that folder (`dinput8.dll` next to `apidya.exe`, plus the `ApidyaAccess` folder).
+2. Download [ApidyaAccess_0.2.1.zip](https://github.com/grybyx/Apidya-Special-Access/raw/main/download/ApidyaAccess_0.2.1.zip) (also under [Releases](https://github.com/grybyx/Apidya-Special-Access/releases)) and extract it into that folder (`dinput8.dll` next to `apidya.exe`, plus the `ApidyaAccess` folder).
 3. Start the game. The spoken mod menu appears first; "Save" starts the game.
 
 Uninstall: delete `dinput8.dll` and the `ApidyaAccess` folder. The mod does not change any game files.
@@ -95,7 +95,7 @@ Apidya' Special ist ein Pixel-Remake des Amiga-Shoot-'em-ups Apidya von 1992, en
 ### Installation
 
 1. In Steam: Rechtsklick auf Apidya' Special → Verwalten → Lokale Dateien durchsuchen.
-2. `ApidyaAccess_x.y.z.zip` unter [Releases](https://github.com/grybyx/apidya-special-access/releases) herunterladen und in diesen Ordner entpacken (`dinput8.dll` neben `apidya.exe`, dazu der Ordner `ApidyaAccess`).
+2. [ApidyaAccess_0.2.1.zip](https://github.com/grybyx/Apidya-Special-Access/raw/main/download/ApidyaAccess_0.2.1.zip) herunterladen (auch unter [Releases](https://github.com/grybyx/Apidya-Special-Access/releases)) und in diesen Ordner entpacken (`dinput8.dll` neben `apidya.exe`, dazu der Ordner `ApidyaAccess`).
 3. Spiel starten. Zuerst erscheint das gesprochene Mod-Menü; „Speichern“ startet das Spiel.
 
 Deinstallation: `dinput8.dll` und den Ordner `ApidyaAccess` löschen. Der Mod verändert keine Spieldateien.

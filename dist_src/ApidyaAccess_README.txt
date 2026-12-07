@@ -131,6 +131,6 @@ Apidya' Special on Steam: https://store.steampowered.com/app/3956980/
 
 License
 -------
-ApidyaAccess is licensed under the GNU General Public License version 3 (ApidyaAccess\LICENSE.txt). Source code: https://github.com/grybyx/apidya-special-access
+ApidyaAccess is licensed under the GNU General Public License version 3 (ApidyaAccess\LICENSE.txt). Source code: https://github.com/grybyx/Apidya-Special-Access
 The speech server is written in Go. Prism (prism.dll) is licensed under MPL-2.0 (https://github.com/ethindp/prism). Licenses in ApidyaAccess\THIRD_PARTY_NOTICES.txt and ApidyaAccess\licenses\.
 Apidya' Special belongs to its rights holders. The mod does not change any game files.
