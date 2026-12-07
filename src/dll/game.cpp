@@ -826,6 +826,7 @@ static float size_ok(float v) { return (v == v && v > 0 && v < 2000) ? v : 0; }
 static Vec<Obj> g_objs;
 static Vec<u64> g_bobLists;     // Offsets in der Stage
 static Vec<u64> g_powerLists;
+static Vec<u64> g_sprLists;     // Vektoren mit reinen flcody::Sprite (Extras, Effekte)
 static u64 g_listsFor, g_listsAt;
 static int g_kiOff = -1;        // Offset des IBobKi-Zeigers im BOB
 static u64 g_kiSearchAt;
@@ -834,7 +835,7 @@ static void find_lists(u64 stage, u64 t) {
     if (stage == g_listsFor && t - g_listsAt < 3000) return;
     bool fresh = stage != g_listsFor;
     g_listsFor = stage; g_listsAt = t;
-    g_bobLists.clear(); g_powerLists.clear();
+    g_bobLists.clear(); g_powerLists.clear(); g_sprLists.clear();
     u64* buf = (u64*)mem_alloc(0x1000 + 32);
     rd_chunked(buf, stage, 0x1000 + 24);
     for (int off = 0x300; off < 0x1000; off += 8) {
@@ -842,17 +843,19 @@ static void find_lists(u64 stage, u64 t) {
         if (!plausible_ptr(b) || !plausible_ptr(e) || !plausible_ptr(c) || b > e || e > c || (e - b) % 8 || (e - b) / 8 > 1024) continue;
         int cnt = (int)((e - b) / 8);
         if (!cnt) continue;
-        bool hasBob = false, hasPow = false;
+        bool hasBob = false, hasPow = false, hasSpr = false;
         for (int i = 0; i < cnt && i < 12; i++) {
             const ClassInfo* ci = class_of(rdq(b + (u64)i * 8));
             if (!ci) continue;
             if (ci->flags & CF_BOB) hasBob = true;
             if (ci->flags & CF_POWERUP) hasPow = true;
+            if ((ci->flags & CF_SPRITE) && !(ci->flags & (CF_BOB | CF_BEE))) hasSpr = true;
         }
         if (hasBob) g_bobLists.push((u64)off);
         if (hasPow) g_powerLists.push((u64)off);
-        if (hasBob || hasPow) {
-            if (fresh) plog("diagnose", "Objektliste Stage+%x: %d Eintraege%s%s", off, cnt, hasBob ? " BOB" : "", hasPow ? " Powerup" : "");
+        if (hasSpr && !hasBob && g_sprLists.n < 16) g_sprLists.push((u64)off);
+        if (hasBob || hasPow || hasSpr) {
+            if (fresh) plog("diagnose", "Objektliste Stage+%x: %d Eintraege%s%s%s", off, cnt, hasBob ? " BOB" : "", hasPow ? " Powerup" : "", hasSpr && !hasBob ? " Sprite" : "");
             off += 16;
         }
     }
@@ -955,6 +958,18 @@ static void apply_speed(bool inStage) {
     }
 }
 
+static const u64 SP_NAME = 0x18;   // flcody::Sprite Name (std::string)
+static bool is_powerup_name(const char* n) {
+    return n[0] && (name_has(n, "flower") || name_has(n, "Flower") || name_has(n, "pollen") || name_has(n, "extra") || name_has(n, "Extra") ||
+                    name_has(n, "powerup") || name_has(n, "power_up") || name_has(n, "bonus") || name_has(n, "pickup") || name_has(n, "honey"));
+}
+static char g_sprNames[48][40]; static int g_sprNameN;
+static void note_sprite_name(const char* n, u64 off, u64 t) {
+    if (!n[0] || g_sprNameN >= 48) return;
+    for (int i = 0; i < g_sprNameN; i++) if (!str_cmp(g_sprNames[i], n)) return;
+    fmt(g_sprNames[g_sprNameN++], 40, "%s", n);
+    plog("diagnose", "Sprite-Name \"%s\" in Stage+%x%s", n, (unsigned)off, is_powerup_name(n) ? " (Extra)" : "");
+}
 static void gather(u64 stage, u64 t) {
     g_objs.clear();
     find_lists(stage, t);
@@ -989,6 +1004,28 @@ static void gather(u64 stage, u64 t) {
             g_objs.push(o);
         }
         mem_free(arr);
+    }
+    // Reine Sprites: Namen sammeln (Diagnose) und Extras am Namen erkennen
+    for (int li = 0; li < g_sprLists.n; li++) {
+        u64 b = rdq(stage + g_sprLists[li]), e = rdq(stage + g_sprLists[li] + 8);
+        if (!b || e < b || (e - b) / 8 > 1024) continue;
+        int cnt = (int)((e - b) / 8);
+        for (int i = 0; i < cnt && i < 256; i++) {
+            u64 p = rdq(b + (u64)i * 8);
+            if (!p || !rdb(p + SP_ACTIVE)) continue;
+            const ClassInfo* ci = class_of(p);
+            if (!ci || !(ci->flags & CF_SPRITE) || (ci->flags & (CF_BOB | CF_BEE))) continue;
+            char nm[40]; nm[0] = 0; rd_stdstring(p + SP_NAME, nm, sizeof(nm));
+            note_sprite_name(nm, g_sprLists[li], t);
+            if (!is_powerup_name(nm)) continue;
+            u64 node = rdq(p + SP_NODE);
+            float x, y, psx = 1, psy = 1;
+            if (!node || !node_shown(node) || !world_pos(node, &x, &y, &psx, &psy)) continue;
+            x += size_ok(rdf(p + SP_W)) * 0.5f * psx; y -= size_ok(rdf(p + SP_H)) * 0.5f * psy;
+            Obj o; memset(&o, 0, sizeof(o)); o.p = p; o.x = x; o.y = y; o.kind = 3;
+            fmt(o.name, sizeof(o.name), "%s", nm);
+            g_objs.push(o);
+        }
     }
     for (int li = 0; li < g_powerLists.n; li++) {
         u64 b = rdq(stage + g_powerLists[li]), e = rdq(stage + g_powerLists[li] + 8);
@@ -1097,7 +1134,7 @@ static void stage_assist(u64 t) {
     g_lastAssist = t;
     if (stage != g_assistScene) {
         g_assistScene = stage; g_stageReadyAt = t + 1500; g_bossAnnounced = 0; g_bossName[0] = 0; g_bossHp = -1; g_lastPowerCount = -1; g_edgeState = 0;
-        g_minY = g_minX = 1e9f; g_maxY = g_maxX = -1e9f; g_hpN = 0; g_lastExtra = -99;
+        g_minY = g_minX = 1e9f; g_maxY = g_maxX = -1e9f; g_hpN = 0; g_lastExtra = -99; g_targetP = 0;
     }
     u64 bee = rdq(stage + ST_BEE);
     const ClassInfo* bc = class_of(bee);
@@ -1140,6 +1177,11 @@ static void stage_assist(u64 t) {
                 u8 mb[0x80]; rd(mb, model, sizeof(mb));
                 Str h; h.init(); for (int i = 0; i < 0x80; i += 4) h.addf(" %x", *(u32*)(mb + i));
                 plog("ereignisse", "Extraleiste: Auswahl %d (vorher %d). Modell:%s", idx, g_lastExtra, h.c()); h.free_();
+                for (int i = 0; i < g_objs.n; i++) {
+                    float dx = g_objs[i].x - g_bx, dy = g_objs[i].y - g_by;
+                    if (fabsf_(dx) < 200 && fabsf_(dy) < 200)
+                        plog("ereignisse", "  nahe: Art %d %s Energie %d dx %.0f dy %.0f", g_objs[i].kind, g_objs[i].name[0] ? g_objs[i].name : "?", g_objs[i].hp, (double)dx, (double)dy);
+                }
             }
             if (S.extraInfo && idx != g_lastExtra && g_lastExtra != -99 && idx >= 0 && idx < 8) {
                 play(SND_EXTRA);
